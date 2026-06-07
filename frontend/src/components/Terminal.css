@@ -1,0 +1,232 @@
+/* ── Terminal Container ─────────────────────────────────── */
+.terminal-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  max-width: 820px;
+  height: 140px;
+  z-index: 100;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Orbitron', monospace;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+.terminal-dots span {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+/* Muted mono dots */
+.terminal-dots span:nth-child(1) { background: rgba(255,255,255,0.25); }
+.terminal-dots span:nth-child(2) { background: rgba(255,255,255,0.18); }
+.terminal-dots span:nth-child(3) { background: rgba(255,255,255,0.12); }
+
+.terminal-title {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── Status bar ─────────────────────────────────────────── */
+.terminal-status-bar {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.56rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.4);
+  background: transparent;
+}
+
+.status-badge .status-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+
+/* Connected — white dot, no neon */
+.status-badge.connected { color: rgba(255,255,255,0.55); }
+.status-badge.connected .status-dot {
+  background: rgba(255,255,255,0.7);
+  animation: pulse-white 2.5s infinite;
+}
+
+/* Disconnected — dimmer */
+.status-badge.disconnected { color: rgba(255,255,255,0.2); }
+.status-badge.disconnected .status-dot { background: rgba(255,255,255,0.2); }
+
+/* Awake — slightly brighter white */
+.status-badge.awake { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.25); }
+.status-badge.awake .status-dot { background: #fff; }
+
+/* Sleeping — very dim */
+.status-badge.sleeping { color: rgba(255,255,255,0.2); }
+.status-badge.sleeping .status-dot { background: rgba(255,255,255,0.2); }
+
+/* Speaking — waveform badge */
+.status-badge.speaking { color: rgba(255,255,255,0.5); }
+
+/* ── Waveform ────────────────────────────────────────────── */
+.waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 10px;
+}
+.waveform span {
+  display: block;
+  width: 2px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 1px;
+  animation: wave 0.9s ease-in-out infinite;
+}
+.waveform span:nth-child(1) { height: 3px;  animation-delay: 0s; }
+.waveform span:nth-child(2) { height: 7px;  animation-delay: 0.1s; }
+.waveform span:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+.waveform span:nth-child(4) { height: 7px;  animation-delay: 0.3s; }
+.waveform span:nth-child(5) { height: 3px;  animation-delay: 0.4s; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50%       { transform: scaleY(0.3); opacity: 0.2; }
+}
+
+/* ── Body ───────────────────────────────────────────────── */
+.terminal-body {
+  flex: 1;
+  padding: 12px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terminal-body::-webkit-scrollbar { width: 3px; }
+.terminal-body::-webkit-scrollbar-track { background: transparent; }
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 2px;
+}
+
+/* ── Messages ───────────────────────────────────────────── */
+.terminal-prompt {
+  margin: 0;
+  color: rgba(255,255,255,0.22);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.chat-message {
+  margin: 0;
+  line-height: 1.55;
+  animation: fadeSlideUp 0.18s ease-out both;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* User text — slightly brighter white */
+.message-content.user {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+}
+
+/* JARVIS text — softer off-white */
+.message-content.assistant {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+}
+
+/* Live interim — italic, dim */
+.terminal-text.live-typing {
+  margin: 0;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.88rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-style: italic;
+}
+
+/* Prompt symbols — subtle, no color */
+.prompt-symbol {
+  color: rgba(255,255,255,0.3);
+  margin-right: 6px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.prompt-symbol.user   { color: rgba(255,255,255,0.55); }
+.prompt-symbol.jarvis { color: rgba(255,255,255,0.35); }
+
+/* ── Streaming cursor ───────────────────────────────────── */
+.cursor-blink {
+  display: inline-block;
+  color: rgba(255,255,255,0.5);
+  animation: blink 0.8s step-end infinite;
+  margin-left: 1px;
+}
+
+/* ── Processing dots ────────────────────────────────────── */
+.processing-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.processing-dots span {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  animation: dotPulse 1.3s ease-in-out infinite;
+}
+.processing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.processing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes blink       { 50% { opacity: 0; } }
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-white { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes dotPulse    { 0%,100% { opacity: 0.2; } 50% { opacity: 0.7; } }

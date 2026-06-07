@@ -1,0 +1,9 @@
+{
+  "pythonVersion": "3.10",
+  "pythonPlatform": "Windows",
+  "venvPath": "E:\\PYTHON",
+  "extraPaths": [
+    "E:\\PYTHON\\lib\\site-packages"
+  ],
+  "reportMissingModuleSource": "none"
+}
